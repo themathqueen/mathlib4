@@ -678,7 +678,7 @@ theorem _root_.Matrix.PosSemidef.posDef_iff_isUnit [IsArtinianRing R'] [Decidabl
     A.PosDef ↔ IsUnit A := by
   rw [hA.posDef_iff_mulVec_injective, mulVec_injective_iff_isUnit]
 
-lemma _root_.Matrix.PosSemidef.posDef_iff_det_ne_zero {K : Type*} [Field K] [DecidableEq n]
+lemma _root_.Matrix.PosSemidef.posDef_iff_det_ne_zero {K : Type*} [Field K] [DecidableEq n] [Star K]
     [StarRing K] [PartialOrder K] [StarOrderedRing K] {A : Matrix n n K} (hA : A.PosSemidef) :
     A.PosDef ↔ A.det ≠ 0 := by
   simp [hA.posDef_iff_isUnit, isUnit_iff_isUnit_det]
