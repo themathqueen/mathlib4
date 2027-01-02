@@ -33,7 +33,8 @@ See `MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq`.
 
 open Set hiding restrict restrict_apply
 
-open Filter ENNReal NNReal MeasureTheory.Measure
+open Filter ENNReal MeasureTheory.Measure
+open scoped NNReal
 
 namespace MeasureTheory
 
@@ -425,8 +426,6 @@ theorem measurable_withDensity {β : Type*} [MeasurableSpace β] {f : β → α 
   simp only [withDensity_apply _ hs]
   fun_prop
 
-open MeasureTheory.SimpleFunc
-
 /-- This is Exercise 1.2.1 from {cite "tao2010"}[Tao 2010]. It
 allows you to express integration of a measurable function with respect to `(μ.withDensity f)` as an
 integral with respect to `μ`, called the base measure. `μ` is often the Lebesgue measure, and in
@@ -806,11 +805,10 @@ variable {M : Type*} [Monoid M] [MeasurableSpace M]
 -- `mconv_smul_left` is in the `Convolution` file. This lemma is here because this is the file in
 -- which we prove the instance that gives `SFinite (c • ν)`.
 @[to_additive conv_smul_right]
-theorem Measure.mconv_smul_right [MeasurableMul₂ M] (μ : Measure M) (ν : Measure M) [SFinite ν]
+theorem Measure.mconv_smul_right (μ : Measure M) (ν : Measure M) [SFinite ν]
     (s : ℝ≥0∞) :
     μ ∗ₘ (s • ν) = s • (μ ∗ₘ ν) := by
-  unfold mconv
-  rw [Measure.prod_smul_right, Measure.map_smul _ (by fun_prop)]
+  rw [mconv, mconv, Measure.prod_smul_right, Measure.map_smul]
 
 variable {G : Type*} [Group G] {mG : MeasurableSpace G} [MeasurableMul₂ G] [MeasurableInv G]
   {μ : Measure G} [SFinite μ] [IsMulLeftInvariant μ]

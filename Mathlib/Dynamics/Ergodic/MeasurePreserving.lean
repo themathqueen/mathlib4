@@ -133,7 +133,7 @@ protected theorem comp_right_iff {g : α → β} {e : γ ≃ᵐ α} (h : Measure
 
 protected theorem sigmaFinite {f : α → β} (hf : MeasurePreserving f μa μb) [SigmaFinite μb] :
     SigmaFinite μa :=
-  SigmaFinite.of_map μa hf.aemeasurable (by rwa [hf.map_eq])
+  SigmaFinite.of_map μa (by rwa [hf.map_eq])
 
 protected theorem sfinite {f : α → β} (hf : MeasurePreserving f μa μb) [SFinite μa] :
     SFinite μb := by
@@ -186,7 +186,7 @@ theorem add_measure {f μa' μb'} (hf : MeasurePreserving f μa μb)
 theorem smul_measure {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] {f : α → β}
     (hf : MeasurePreserving f μa μb) (c : R) : MeasurePreserving f (c • μa) (c • μb) where
   measurable := hf.measurable
-  map_eq := by rw [Measure.map_smul _ hf.aemeasurable, hf.map_eq]
+  map_eq := by rw [Measure.map_smul, hf.map_eq]
 
 variable {μ : Measure α} {f : α → α} {s : Set α}
 
@@ -227,8 +227,8 @@ theorem exists_mem_iterate_mem_of_measure_univ_lt_mul_measure (hf : MeasurePrese
 
 /-- A self-map preserving a finite measure is conservative: if `μ s ≠ 0`, then at least one point
 `x ∈ s` comes back to `s` under iterations of `f`. Actually, a.e. point of `s` comes back to `s`
-infinitely many times, see `MeasureTheory.MeasurePreserving.conservative` and theorems about
-`MeasureTheory.Conservative`. -/
+infinitely many times, see `MeasureTheory.MeasurePreserving.isRecurrent`,
+`MeasureTheory.MeasurePreserving.conservative`, and theorems about `MeasureTheory.Conservative`. -/
 theorem exists_mem_iterate_mem [IsFiniteMeasure μ] (hf : MeasurePreserving f μ μ)
     (hs : NullMeasurableSet s μ) (hs' : μ s ≠ 0) : ∃ x ∈ s, ∃ m ≠ 0, f^[m] x ∈ s := by
   rcases ENNReal.exists_nat_mul_gt hs' (measure_ne_top μ (Set.univ : Set α)) with ⟨N, hN⟩
